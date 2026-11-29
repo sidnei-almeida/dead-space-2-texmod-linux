@@ -60,6 +60,8 @@ Added or removed packs, or want the latest version? Run the installer again. To 
 
 > Windows SmartScreen may warn that the `.exe` is unsigned. Click **More info → Run anyway**. The source is in `src/ds2setup.cpp`.
 
+Textures not showing up on Windows? See [Troubleshooting](TROUBLESHOOTING.md).
+
 ---
 
 ## Quick start
@@ -294,16 +296,7 @@ The file is in the game folder. You can open it with any text editor.
 
 ## Troubleshooting
 
-| Problem | Solution |
-|---|---|
-| **Windows: nothing changes, F10 does nothing and there is no log** | Update to v1.5.0 or newer: run the installer again. The v1.4.1 plugin needed a file that Windows doesn't have, so Windows refused to load it. |
-| **No `DS2TexInject.log` file appears** | On Windows, look in `%LOCALAPPDATA%\DS2TexInject\` first: when the game folder is protected (`C:\Program Files`), the log goes there. If it isn't there either, the plugin isn't loading. Check that `dinput8.dll` (your ASI loader) is in the game folder, that `plugins/DS2TexInject.asi` exists, and that the launch option from Step 2 is set. |
-| **The log has no `MATCH` lines** | Make sure you ran `ds2tex.py` and that `texmod/_cache/` has files in it. Also play a bit: suits and weapons only appear later in the game. |
-| **The game crashes after playing a while** | Dead Space 2 is a 32-bit game and can run out of memory with many 4K textures. Set `Pool=default` in `DS2TexInject.ini`, or remove some packs. |
-| **The game stutters when entering new areas** | Make sure you're on v1.3.0 or newer (`LoadBudget` in `DS2TexInject.ini`) and that Pillow is installed, then run `ds2tex.py` again so every texture is game-ready. If it still stutters, lower `LoadBudget` to `2`. Part of the first-visit stutter is DXVK compiling shaders; keep Steam's shader pre-caching on and it fades as you play. |
-| **Edges still look jagged far away** | Some of it is the 2011 engine (thin poles, cables, grates). Rendering at a higher resolution helps: in the gamescope launch option, use 1.5x or 2x your screen size in `-w`/`-h` (for example `-w 5160 -h 2160` on a 3440x1440 screen) and set the same resolution in the game's video options. |
-| **A texture looks wrong** | Press **F10** to confirm the pack causes it, then open an issue and say which pack it is. |
-| **Something else** | Open an issue (button below) and attach `DS2TexInject.log`. |
+Game not loading the textures, stutters, crashes, Windows problems: see **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)**.
 
 <p align="center"><a href="https://github.com/sidnei-almeida/dead-space-2-texmod-linux/issues"><img alt="Need help Open an issue" src="https://img.shields.io/badge/Need%20help-Open%20an%20issue-ff5a3c?style=for-the-badge&labelColor=0d1a1f&logo=github&logoColor=white"></a></p>
 

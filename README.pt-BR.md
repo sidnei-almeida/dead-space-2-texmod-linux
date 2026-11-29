@@ -60,6 +60,8 @@ Adicionou ou removeu pacotes, ou quer a versão mais nova? Rode o instalador de 
 
 > O Windows SmartScreen pode avisar que o `.exe` não é assinado. Clique em **Mais informações → Executar assim mesmo**. O código está em `src/ds2setup.cpp`.
 
+As texturas não aparecem no Windows? Veja os [Problemas comuns](TROUBLESHOOTING.pt-BR.md).
+
 ---
 
 ## Resumo rápido
@@ -292,16 +294,7 @@ O arquivo fica na pasta do jogo e abre em qualquer editor de texto.
 
 ## Problemas comuns
 
-| Problema | Solução |
-|---|---|
-| **Windows: nada muda, o F10 não faz nada e não aparece log** | Atualize para a v1.5.0 ou mais nova: rode o instalador de novo. O plugin da v1.4.1 precisava de um arquivo que o Windows não tem, e o Windows se recusava a carregá-lo. |
-| **O arquivo `DS2TexInject.log` não aparece** | No Windows, olhe primeiro em `%LOCALAPPDATA%\DS2TexInject\`: quando a pasta do jogo é protegida (`C:\Program Files`), o log vai para lá. Se também não estiver lá, o plugin não está carregando. Confira se o `dinput8.dll` (seu ASI loader) está na pasta do jogo, se o `plugins/DS2TexInject.asi` existe e se a opção de inicialização do Passo 2 está configurada. |
-| **O log não tem linhas `MATCH`** | Confira se você rodou o `ds2tex.py` e se a pasta `texmod/_cache/` tem arquivos. Jogue um pouco também: os trajes e as armas só aparecem mais adiante no jogo. |
-| **O jogo fecha sozinho depois de um tempo** | O Dead Space 2 é um jogo de 32 bits e pode ficar sem memória com muitas texturas 4K. Coloque `Pool=default` no `DS2TexInject.ini` ou remova alguns pacotes. |
-| **O jogo engasga ao entrar em áreas novas** | Confira se está na v1.3.0 ou mais nova (`LoadBudget` no `DS2TexInject.ini`) e se o Pillow está instalado, e rode o `ds2tex.py` de novo para deixar todas as texturas prontas. Se ainda engasgar, baixe o `LoadBudget` para `2`. Parte do engasgo na primeira visita é o DXVK compilando shaders; deixe o pré-cache de shaders do Steam ligado e isso diminui conforme você joga. |
-| **Ainda tem serrilhado de longe** | Parte disso é o motor de 2011 (hastes finas, cabos, grades). Renderizar em resolução maior ajuda: na opção do gamescope, use 1,5x ou 2x a resolução da tela em `-w`/`-h` (por exemplo `-w 5160 -h 2160` numa tela 3440x1440) e escolha a mesma resolução nas opções de vídeo do jogo. |
-| **Alguma textura ficou estranha** | Aperte **F10** para confirmar que é o pacote que causa isso. Depois abra uma issue dizendo qual é o pacote. |
-| **Qualquer outra coisa** | Abra uma issue (botão abaixo) e anexe o `DS2TexInject.log`. |
+O jogo não carrega as texturas, engasga, fecha sozinho, problemas no Windows: veja o **[TROUBLESHOOTING.pt-BR.md](TROUBLESHOOTING.pt-BR.md)**.
 
 <p align="center"><a href="https://github.com/sidnei-almeida/dead-space-2-texmod-linux/issues"><img alt="Precisa de ajuda Abrir issue" src="https://img.shields.io/badge/Precisa%20de%20ajuda-Abrir%20issue-ff5a3c?style=for-the-badge&labelColor=0d1a1f&logo=github&logoColor=white"></a></p>
 
